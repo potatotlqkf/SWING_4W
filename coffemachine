@@ -1,0 +1,109 @@
+#include <iostream>
+using namespace std;
+
+class CoffeeMachine {
+private:
+    int coffee; //커피 양
+    int water;  //물 양
+    int milk;  //설탕 양
+    string drink;
+
+public:
+    // 생성자
+    CoffeeMachine(int c, int w, int s);
+
+    // 소멸자
+    ~CoffeeMachine();
+
+    void show(); //상태 출력
+    void drinkEspresso(); //음료 제조
+    void drinkSugarCoffee();
+    void drinkAmericano();
+    void fill(); //재료 채우기
+
+    int getCoffee() { return coffee; } //값 읽기
+    int getWater() { return water; }
+    int getMilk() { return milk; }
+};
+
+// 생성자
+CoffeeMachine::CoffeeMachine(int c, int w, int s) {
+    coffee = c;
+    water = w;
+    milk = s;
+    cout << "커피 머신 생성됨" << endl;
+}
+
+// 소멸자 정의
+CoffeeMachine::~CoffeeMachine() {
+    cout << "커피 머신 소멸됨" << endl;
+}
+
+//현재 상태 출력
+void CoffeeMachine::show() {
+    cout << "커피 머신 상태, 커피:" << coffee
+        << "\t물:" << water
+        << "\t우유:" << milk
+        << "\t제작음료:" << drink << endl;
+}
+
+//에스프레소 : 커피1, 물1
+void CoffeeMachine::drinkEspresso() {
+    if (coffee >= 1 && water >= 1) {
+        coffee--;
+        water--;
+        drink = "에스프레소";
+    }
+    else {
+        cout << "재료 부족!" << endl;
+    }
+}
+
+//아메리카노 : 커피1, 물2
+void CoffeeMachine::drinkAmericano() {
+    if (coffee >= 1 && water >= 2) {
+        coffee--;
+        water -= 2;
+        drink = "아메리카노";
+    }
+    else {
+        cout << "재료 부족!" << endl;
+    }
+}
+
+//라떼 : 커피1, 물2, 우유1
+void CoffeeMachine::drinkSugarCoffee() {
+    if (coffee >= 1 && water >= 2 && milk >= 1) {
+        coffee--;
+        water -= 2;
+        milk--;
+        drink = "라떼";
+    }
+    else {
+        cout << "재료 부족!" << endl;
+    }
+}
+
+void CoffeeMachine::fill() {
+    coffee = 10;
+    water = 10;
+    milk = 10;
+    drink = "  ";
+}
+
+//프로그램 시작
+int main() {
+    CoffeeMachine machine(5, 10, 3); //객체 생성
+
+    machine.drinkEspresso();
+    machine.show();
+
+    machine.drinkAmericano();
+    machine.show();
+
+    machine.drinkSugarCoffee();
+    machine.show();
+
+    machine.fill();
+    machine.show();
+}
